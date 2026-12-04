@@ -1,0 +1,7 @@
+121 -> {"available":false,"reasonCode":"DURATION_TOO_LONG","message":"Duration must be 120 minutes or less. You entered 121 minutes. Please shorten the booking."}
+1e+21 -> {"available":false,"reasonCode":"DURATION_TOO_LONG","message":"Duration must be 120 minutes or less. You entered 1e+21 minutes. Please shorten the booking."}
+120.5 -> {"available":false,"reasonCode":"INVALID_DURATION","message":"Duration must be a whole number of minutes greater than 0."}
+Infinity -> {"available":false,"reasonCode":"INVALID_DURATION","message":"Duration must be a whole number of minutes greater than 0."}
+1000000 -> {"available":false,"reasonCode":"DURATION_TOO_LONG","message":"Duration must be 120 minutes or less. You entered 1000000 minutes. Please shorten the booking."}
+1e6 calls too-long path: 1211 ms
+1e6 calls valid path: 1105 ms

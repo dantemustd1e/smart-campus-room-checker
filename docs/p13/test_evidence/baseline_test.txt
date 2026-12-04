@@ -1,0 +1,21 @@
+# baseline on main 7b24baea37de588d12b5a41619bfb48f1ccef3cd - Fri Dec  4 20:36:13 +05 2026
+$ npm test
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /workspace/p13/repo/code-based
+
+ ✓ src/lib/contract.test.ts (17 tests) 5ms
+ ✓ src/lib/availability.test.ts (27 tests) 5ms
+ ✓ src/lib/explain.test.ts (39 tests) 6414ms
+   ✓ mockExplain > never settles in timeout mode 3204ms
+   ✓ explainAvailability > returns the fallback on timeout mode 3002ms
+
+ Test Files  3 passed (3)
+      Tests  83 passed (83)
+   Start at  20:36:14
+   Duration  6.76s (transform 150ms, setup 0ms, collect 208ms, tests 6.42s, environment 1ms, prepare 325ms)
+
+exit: 0
