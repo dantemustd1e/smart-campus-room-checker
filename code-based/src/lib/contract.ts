@@ -39,8 +39,13 @@ export const MESSAGES: Record<ContractReasonCode, string> = {
   INVALID_START: 'Please enter a valid start date and time.',
   START_IN_PAST: 'Start time must be in the future.',
   INVALID_DURATION: 'Duration must be a whole number of minutes greater than 0.',
-  DURATION_TOO_LONG: `Duration cannot be more than ${MAX_DURATION_MINUTES} minutes.`,
+  DURATION_TOO_LONG: `Duration must be ${MAX_DURATION_MINUTES} minutes or less.`,
 };
+
+/** Message for a duration above the limit: states the maximum, the entered value and the next step (AC2, AC6). */
+export function durationTooLongMessage(minutes: number): string {
+  return `${MESSAGES.DURATION_TOO_LONG} You entered ${minutes} minutes. Please shorten the booking.`;
+}
 
 const LOCAL_DATETIME = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})$/;
 
@@ -95,7 +100,12 @@ export function validateRequest(req: CheckRequest, now: string): Validation {
   if (typeof d !== 'number' || !Number.isInteger(d) || d <= 0) {
     return { ok: false, result: fail('INVALID_DURATION') };
   }
-  if (d > MAX_DURATION_MINUTES) return { ok: false, result: fail('DURATION_TOO_LONG') };
+  if (d > MAX_DURATION_MINUTES) {
+    return {
+      ok: false,
+      result: { available: false, reasonCode: 'DURATION_TOO_LONG', message: durationTooLongMessage(d) },
+    };
+  }
   return { ok: true, startMin, endMin: startMin + d };
 }
 

@@ -42,7 +42,11 @@ describe('P12 shared tests T1-T8', () => {
 
   it('T5: duration = 121 minutes -> validation error', () => {
     const r = checkRequest({ start: `${D}T14:00`, durationMinutes: 121, blocked: false }, NOW, BOOKINGS);
-    expect(r).toEqual({ available: false, reasonCode: 'DURATION_TOO_LONG', message: MESSAGES.DURATION_TOO_LONG });
+    expect(r).toEqual({
+      available: false,
+      reasonCode: 'DURATION_TOO_LONG',
+      message: 'Duration must be 120 minutes or less. You entered 121 minutes. Please shorten the booking.',
+    });
   });
 
   it('T6: past start time -> validation error', () => {
