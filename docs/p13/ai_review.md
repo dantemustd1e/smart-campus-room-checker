@@ -18,8 +18,8 @@ Status words: **confirmed** = checked in the code or by a test run; **unverified
 
 | # | Finding | Evidence | Severity | Status |
 |---|---|---|---|---|
-| P1 | The new message is built on every keystroke and could slow the page. | `checkRequest` runs inside `useMemo` (`App.tsx:62-65`). Probe: 1,000,000 calls took 1,211 ms on the too-long path and 1,105 ms on the valid path (about 1.2 microseconds per call). | Info | **Unsupported** (no measurable cost) |
-| P2 | The change adds work before the booking loop. | The too-long check returns early at `contract.ts:103-107`, before `calculateAvailability`. No new loop. | Info | **Confirmed** (no regression; still O(1) before the bookings check) |
+| P1 | The new message is built on every keystroke and could slow the page. | `checkRequest` runs inside `useMemo` (`App.tsx:61-64`). Probe: 1,000,000 calls took 1,211 ms on the too-long path and 1,105 ms on the valid path (about 1.2 microseconds per call). | Info | **Unsupported** (no measurable cost) |
+| P2 | The change adds work before the booking loop. | The too-long check returns early at `contract.ts:103-108`, before `calculateAvailability`. No new loop. | Info | **Confirmed** (no regression; still O(1) before the bookings check) |
 | P3 | The timeline still draws a slot for 121 minutes ("14:00-16:01") while the result says Unavailable. | Screenshot `after_121.png`; `App.tsx:174` and the timeline use the typed duration. Same on `main` (`before_121.png`). | Low | **Confirmed**, but old behavior and out of scope for this PR |
 
 ## Tests
