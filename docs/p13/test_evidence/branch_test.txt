@@ -1,0 +1,21 @@
+# Fri Dec  4 20:38:13 +05 2026 branch fix/duration-feedback 1783259
+$ npm test
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /workspace/p13/repo/code-based
+
+ ✓ src/lib/availability.test.ts (27 tests) 6ms
+ ✓ src/lib/contract.test.ts (23 tests) 7ms
+ ✓ src/lib/explain.test.ts (39 tests) 6418ms
+   ✓ mockExplain > never settles in timeout mode 3203ms
+   ✓ explainAvailability > returns the fallback on timeout mode 3002ms
+
+ Test Files  3 passed (3)
+      Tests  89 passed (89)
+   Start at  20:38:13
+   Duration  6.79s (transform 195ms, setup 0ms, collect 268ms, tests 6.43s, environment 0ms, prepare 351ms)
+
+exit: 0

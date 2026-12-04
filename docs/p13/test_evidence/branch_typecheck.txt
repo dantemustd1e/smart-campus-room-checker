@@ -1,0 +1,7 @@
+# Fri Dec  4 20:38:20 +05 2026 branch fix/duration-feedback 1783259
+$ npm run typecheck
+
+> vite-react-typescript-starter@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+
+exit: 0

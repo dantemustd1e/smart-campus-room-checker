@@ -42,7 +42,11 @@ describe('P12 shared tests T1-T8', () => {
 
   it('T5: duration = 121 minutes -> validation error', () => {
     const r = checkRequest({ start: `${D}T14:00`, durationMinutes: 121, blocked: false }, NOW, BOOKINGS);
-    expect(r).toEqual({ available: false, reasonCode: 'DURATION_TOO_LONG', message: MESSAGES.DURATION_TOO_LONG });
+    expect(r).toEqual({
+      available: false,
+      reasonCode: 'DURATION_TOO_LONG',
+      message: 'Duration must be 120 minutes or less. You entered 121 minutes. Please shorten the booking.',
+    });
   });
 
   it('T6: past start time -> validation error', () => {
@@ -117,5 +121,47 @@ describe('P12 contract edge cases', () => {
 
   it('parses local date-time strings', () => {
     expect(parseLocalDateTime('2030-06-03T00:00') + 90).toBe(parseLocalDateTime('2030-06-03T01:30'));
+  });
+});
+
+describe('Issue #2: duration boundaries 0, 120, 121', () => {
+  const run = (durationMinutes: number, blocked = false) =>
+    checkRequest({ start: `${D}T14:00`, durationMinutes, blocked }, NOW, BOOKINGS);
+
+  it('0 minutes -> INVALID_DURATION with the existing message', () => {
+    const r = run(0);
+    expect(r.available).toBe(false);
+    expect(r.reasonCode).toBe('INVALID_DURATION');
+    expect(r.message).toBe('Duration must be a whole number of minutes greater than 0.');
+  });
+
+  it('120 minutes -> accepted (upper limit is included)', () => {
+    const r = run(120);
+    expect(r.available).toBe(true);
+    expect(r.reasonCode).toBe('AVAILABLE');
+  });
+
+  it('121 minutes -> DURATION_TOO_LONG with the maximum and the entered value', () => {
+    const r = run(121);
+    expect(r.available).toBe(false);
+    expect(r.reasonCode).toBe('DURATION_TOO_LONG');
+    expect(r.message).toBe('Duration must be 120 minutes or less. You entered 121 minutes. Please shorten the booking.');
+  });
+
+  it('150 minutes -> the message shows the number that was entered', () => {
+    const r = run(150);
+    expect(r.available).toBe(false);
+    expect(r.reasonCode).toBe('DURATION_TOO_LONG');
+    expect(r.message).toBe('Duration must be 120 minutes or less. You entered 150 minutes. Please shorten the booking.');
+  });
+
+  it('121 minutes on a blocked room -> still the duration message (validation comes first)', () => {
+    expect(run(121, true).reasonCode).toBe('DURATION_TOO_LONG');
+  });
+
+  it('boundary checks leave the bookings unchanged', () => {
+    const before = structuredClone(BOOKINGS);
+    for (const d of [0, 120, 121, 150]) run(d);
+    expect(BOOKINGS).toEqual(before);
   });
 });
