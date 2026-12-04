@@ -150,9 +150,9 @@ describe('Issue #2: duration boundaries 0, 120, 121', () => {
 
   it('150 minutes -> the message shows the number that was entered', () => {
     const r = run(150);
+    expect(r.available).toBe(false);
     expect(r.reasonCode).toBe('DURATION_TOO_LONG');
-    expect(r.message).toContain('You entered 150 minutes');
-    expect(r.message).not.toContain('121');
+    expect(r.message).toBe('Duration must be 120 minutes or less. You entered 150 minutes. Please shorten the booking.');
   });
 
   it('121 minutes on a blocked room -> still the duration message (validation comes first)', () => {
